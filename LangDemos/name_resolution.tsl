@@ -1,8 +1,9 @@
+
+let z = "Hello!"
+
 sprite Duck {
     @start {
         let x = 10
-        if x > 10 {
-            let x = 20
-        }
+        let y = x * x
     }
 }
