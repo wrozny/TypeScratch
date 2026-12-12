@@ -1,6 +1,7 @@
 import os
 
 from Lang.ast_resolution import NameResolver
+from Lang.builder import ProjectBuilder
 from Lang.parser import Parser
 from ScratchCompiler import target, sb3_project, blocks
 
@@ -323,5 +324,18 @@ def ast_resolution_test():
     print(name_resolver.local_variables, name_resolver.global_variables)
 
 
+def builder_test():
+    parser = Parser()
+    parser.feed_file("LangDemos/name_resolution.tsl")
+    ast = parser.build_ast()
+    name_resolver = NameResolver(ast)
+    name_resolver.resolve()
+    builder = ProjectBuilder(ast)
+    builder.generate_local_variables(name_resolver.local_variables)
+    builder.generate_global_variables(name_resolver.global_variables)
+    builder.compile()
+    builder.build()
+
+
 if __name__ == "__main__":
-    ast_resolution_test()
+    builder_test()
