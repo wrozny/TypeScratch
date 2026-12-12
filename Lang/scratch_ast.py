@@ -32,7 +32,7 @@ class Instruction(ASTNode):
     into actual project.json complex structures of that certain instruction
     """
     instruction_name: str
-    arguments: list[Reporter]
+    arguments: list[Reporter] = field(metadata={"copy_scope": False})
 
 
 @dataclass
@@ -90,7 +90,7 @@ class EntryPoint(Instruction):
     Defines abstraction for scratch event blocks like
     when flag clicked or when key pressed (key)
     """
-    body: list[ASTNode]
+    body: list[ASTNode] = field(metadata={"copy_scope": True})
 
 
 @dataclass
@@ -149,42 +149,42 @@ class UnaryOperation(Reporter):
 class FunctionCall(Reporter):
     """Defines a named call without deciding whether it is a native reporter or procedure."""
     function_name: str
-    arguments: list[Reporter]
+    arguments: list[Reporter] = field(metadata={"copy_scope": False})
 
 
 @dataclass
 class Conditional(ASTNode):
     """Defines a condition and its branches; None means no else branch was written."""
     condition: Reporter
-    body: list[ASTNode]
-    else_body: list[ASTNode] | None = None
+    body: list[ASTNode] = field(metadata={"copy_scope": True})
+    else_body: list[ASTNode] | None = field(metadata={"copy_scope": True}, default=None)
 
 
 @dataclass
 class WhileLoop(ASTNode):
     """Defines a loop whose condition is checked before every iteration."""
     condition: Reporter
-    body: list[ASTNode]
+    body: list[ASTNode] = field(metadata={"copy_scope": True})
 
 
 @dataclass
 class RepeatLoop(ASTNode):
     """Defines a loop whose iteration count is evaluated once on entry."""
     count: Reporter
-    body: list[ASTNode]
+    body: list[ASTNode] = field(metadata={"copy_scope": True})
 
 
 @dataclass
 class ForeverLoop(ASTNode):
     """Defines an unconditional loop with no expression in its header."""
-    body: list[ASTNode]
+    body: list[ASTNode] = field(metadata={"copy_scope": True})
 
 
 @dataclass
 class SpriteDefinition(ASTNode):
     """Defines a sprite with all its declarations and entry points in source order."""
     name: str
-    body: list[ASTNode] = field(default_factory=list)
+    body: list[ASTNode] = field(metadata={"copy_scope": True}, default_factory=list)
 
 
 @dataclass
