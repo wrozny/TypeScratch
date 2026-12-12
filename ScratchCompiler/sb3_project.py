@@ -4,7 +4,8 @@ import json
 import os
 
 SCRIPT_PATH = os.path.dirname(os.path.realpath(__file__))
-BUILD_FOLDER_PATH = os.path.join(SCRIPT_PATH, "build")
+CWD_PATH = os.getcwd()
+BUILD_FOLDER_PATH = os.path.join(CWD_PATH, "build")
 TEMP_FOLDER_PATH = os.path.join(BUILD_FOLDER_PATH, "temp")
 OUTPUT_FOLDER_PATH = os.path.join(BUILD_FOLDER_PATH, "output")
 
